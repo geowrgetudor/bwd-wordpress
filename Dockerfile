@@ -30,9 +30,11 @@ RUN php -d memory_limit=512M /usr/local/bin/wp core download --allow-root --path
 COPY wp-config.php /app/wp-config.php
 
 # Install SQLite Database Integration plugin via direct download (avoids WP bootstrap)
+# Copy db.copy → wp-content/db.php so WordPress uses SQLite from first boot
 RUN curl -L https://downloads.wordpress.org/plugin/sqlite-database-integration.latest-stable.zip -o /tmp/sqlite-plugin.zip \
     && unzip /tmp/sqlite-plugin.zip -d /app/wp-content/plugins/ \
-    && rm /tmp/sqlite-plugin.zip
+    && rm /tmp/sqlite-plugin.zip \
+    && cp /app/wp-content/plugins/sqlite-database-integration/db.copy /app/wp-content/db.php
 
 # Create SQLite database directory
 RUN mkdir -p /app/wp-content/database

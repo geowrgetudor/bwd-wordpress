@@ -1,5 +1,10 @@
 <?php
 
+// Trust Fly.io's reverse proxy TLS termination
+if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+    $_SERVER['HTTPS'] = 'on';
+}
+
 define('DB_DIR', '/app/wp-content/database/');
 define('DB_FILE', '.ht.sqlite');
 
